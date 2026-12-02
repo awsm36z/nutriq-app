@@ -1,0 +1,1225 @@
+{
+  "database_name": "NutriQ Supplement Reference Database",
+  "version": "1.0.0",
+  "created_at": "2026-12-02",
+  "language": "en-US",
+  "intended_use": "Educational prototype reference data; not a clinical decision-support system or individualized medical advice.",
+  "global_safety_notes": [
+    "Dosage values are general reference points, not personalized prescriptions.",
+    "RDA values describe total intake from food and supplements, not a recommended supplement serving.",
+    "Upper limits are safety ceilings, not target doses.",
+    "Do not calculate or recommend treatment doses for diagnosed deficiencies or diseases; refer users to a qualified clinician.",
+    "Only personalize dosage when a cited protocol supports the relevant factor. Do not infer dose from height, sex, or body weight without evidence.",
+    "Medication interactions and contraindications are not exhaustive. Users should check with a clinician or pharmacist.",
+    "Dietary supplements are not reviewed by FDA for safety and effectiveness before marketing in the same way as prescription drugs."
+  ],
+  "personalization_input_schema": {
+    "age_years": "number | null",
+    "body_weight_kg": "number | null",
+    "height_cm": "number | null",
+    "sex_for_nutrient_reference": "female | male | not_provided | not_applicable",
+    "pregnancy_or_breastfeeding": "boolean | null",
+    "dietary_pattern": "omnivore | vegetarian | vegan | other | not_provided",
+    "training_type": "none | resistance | endurance | mixed | not_provided",
+    "medical_conditions": "string[]",
+    "medications": "string[]",
+    "dietary_intake_notes": "string"
+  },
+  "sources": {
+    "ods_directory": {
+      "title": "NIH Office of Dietary Supplements fact sheets",
+      "url": "https://ods.od.nih.gov/factsheets/list-all/"
+    },
+    "exercise_ods": {
+      "title": "NIH ODS: Dietary Supplements for Exercise and Athletic Performance",
+      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+    },
+    "vitamin_d": {
+      "title": "NIH ODS: Vitamin D Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/"
+    },
+    "magnesium": {
+      "title": "NIH ODS: Magnesium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
+    },
+    "omega3": {
+      "title": "NIH ODS: Omega-3 Fatty Acids Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-Consumer/"
+    },
+    "zinc": {
+      "title": "NIH ODS: Zinc Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/"
+    },
+    "b12": {
+      "title": "NIH ODS: Vitamin B12 Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+    },
+    "iron": {
+      "title": "NIH ODS: Iron Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/"
+    },
+    "multi": {
+      "title": "NIH ODS: Multivitamin/mineral Supplements",
+      "url": "https://ods.od.nih.gov/factsheets/MVMS-Consumer/"
+    },
+    "melatonin": {
+      "title": "NCCIH: Melatonin - What You Need To Know",
+      "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know/"
+    },
+    "ashwagandha": {
+      "title": "NCCIH: Ashwagandha - Usefulness and Safety",
+      "url": "https://www.nccih.nih.gov/health/ashwagandha"
+    },
+    "sleep": {
+      "title": "NCCIH: Sleep Disorders and Complementary Health Approaches",
+      "url": "https://www.nccih.nih.gov/health/sleep-disorders-and-complementary-health-approaches"
+    },
+    "psyllium": {
+      "title": "MedlinePlus: Psyllium Drug Information",
+      "url": "https://medlineplus.gov/druginfo/meds/a601104.html"
+    },
+    "caffeine": {
+      "title": "FDA: Spilling the Beans - How Much Caffeine is Too Much?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    },
+    "probiotics": {
+      "title": "NCCIH: Probiotics - What You Need To Know",
+      "url": "https://www.nccih.nih.gov/health/probiotics-what-you-need-to-know"
+    },
+    "protein": {
+      "title": "ISSN Position Stand: Protein and Exercise",
+      "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8"
+    },
+    "creatine": {
+      "title": "ISSN Position Stand: Safety and efficacy of creatine supplementation",
+      "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z"
+    },
+    "beta_alanine": {
+      "title": "ISSN Position Stand: Beta-alanine",
+      "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-015-0090-y"
+    },
+    "collagen": {
+      "title": "NIH PubMed: Collagen supplementation review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=collagen+supplementation+systematic+review"
+    },
+    "l_theanine": {
+      "title": "NIH PubMed: L-theanine systematic review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=L-theanine+systematic+review+sleep"
+    },
+    "electrolytes": {
+      "title": "CDC: Water and healthier drinks (hydration context)",
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+    },
+    "vitamin_c": {
+      "title": "NIH ODS: Vitamin C Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminC-Consumer/"
+    },
+    "calcium": {
+      "title": "NIH ODS: Calcium Fact Sheet",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/"
+    }
+  },
+  "supplements": [
+    {
+      "id": "creatine-monohydrate",
+      "name": "Creatine Monohydrate",
+      "category": "Sports nutrition",
+      "aliases": [
+        "Creatine"
+      ],
+      "description": "A compound stored in muscle that helps rapidly regenerate ATP during short, high-intensity activity. Creatine monohydrate is the best-studied supplemental form.",
+      "benefits": [
+        "Can improve repeated high-intensity exercise performance and strength-training outcomes.",
+        "Can support increases in lean mass when combined with resistance training."
+      ],
+      "side_effects": [
+        "Early scale-weight increase from increased water stored in muscle.",
+        "Possible bloating or gastrointestinal discomfort, especially with large single doses."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Common maintenance protocol",
+          "amount": "3-5",
+          "unit": "g per day",
+          "frequency": "Daily, including rest days",
+          "timing": "Any time; consistency matters",
+          "guidance_type": "common_supplement_protocol",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "This is a commonly studied adult maintenance protocol, not a personalized prescription."
+        },
+        {
+          "label": "Optional loading protocol",
+          "amount": "0.3 × body_weight_kg",
+          "unit": "g per day, divided into 3-4 doses",
+          "frequency": "Daily for 5-7 days, then switch to maintenance",
+          "timing": "With meals may improve tolerance",
+          "guidance_type": "loading_protocol",
+          "population": "Generally healthy adults",
+          "formula": "loading_dose_g_per_day = 0.3 * body_weight_kg",
+          "caveat": "Loading is optional; it saturates muscle stores faster but is not necessary. Do not apply automatically."
+        }
+      ],
+      "personalization_factors": [
+        "Training goals and training status may affect whether supplementation is useful.",
+        "Body weight is used in some optional loading protocols, not usually required for maintenance."
+      ],
+      "contraindications_and_cautions": [
+        "People with kidney disease, pregnancy, or significant medical conditions should discuss use with a clinician.",
+        "Tell a clinician about use when interpreting kidney-related laboratory tests."
+      ],
+      "interactions": [
+        "Use caution with medicines that can affect kidney function; ask a clinician or pharmacist."
+      ],
+      "frequency_details": "Daily use is typical in studies; timing is less important than regular use.",
+      "evidence_level": "strong_for_strength_and_high_intensity_performance",
+      "evidence_note": "Strong evidence for creatine monohydrate in resistance training and repeated high-intensity exercise; effects vary by activity and individual.",
+      "source_ids": [
+        "creatine",
+        "exercise_ods"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "whey-protein",
+      "name": "Whey Protein",
+      "category": "Protein",
+      "aliases": [
+        "Whey",
+        "Whey isolate",
+        "Whey concentrate"
+      ],
+      "description": "A dairy-derived complete protein containing all essential amino acids. It is a convenient way to add dietary protein, not a requirement if food already meets protein needs.",
+      "benefits": [
+        "Helps meet daily protein needs.",
+        "Provides essential amino acids that support muscle protein synthesis and recovery when combined with training."
+      ],
+      "side_effects": [
+        "Bloating, gas, or diarrhea in people sensitive to lactose or certain ingredients.",
+        "Milk allergy reactions in people with a milk-protein allergy."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Typical serving",
+          "amount": "20-40",
+          "unit": "g protein per serving",
+          "frequency": "As needed to help meet daily protein needs",
+          "timing": "Convenient after exercise or between meals",
+          "guidance_type": "common_serving",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Use the protein grams on the product label, not the total powder weight."
+        },
+        {
+          "label": "Illustrative daily protein target for exercising adults",
+          "amount": "1.4-2.0 × body_weight_kg",
+          "unit": "g total protein per day",
+          "frequency": "Across the day",
+          "timing": "Distribute across meals",
+          "guidance_type": "nutrition_target",
+          "population": "Generally healthy adults",
+          "formula": "daily_protein_target_g = 1.4_to_2.0 * body_weight_kg",
+          "caveat": "This is a broad sports-nutrition range for total protein from food plus supplements, not a whey dose. Needs vary."
+        }
+      ],
+      "personalization_factors": [
+        "Body weight and training volume can inform total daily protein targets.",
+        "Dietary protein intake determines whether a supplement is needed.",
+        "Milk allergy and lactose tolerance affect product choice."
+      ],
+      "contraindications_and_cautions": [
+        "Avoid whey with a confirmed milk-protein allergy.",
+        "People with kidney disease or a medically prescribed protein restriction should seek individualized advice."
+      ],
+      "interactions": [
+        "No common direct drug interaction; consider total protein intake and any prescribed dietary restrictions."
+      ],
+      "frequency_details": "Use servings as needed; there is no requirement to take whey immediately after a workout.",
+      "evidence_level": "strong_for_meeting_protein_needs_and_training_adaptation",
+      "evidence_note": "Evidence supports adequate total protein intake; whey is one convenient source among many.",
+      "source_ids": [
+        "protein",
+        "exercise_ods"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "vitamin-d3",
+      "name": "Vitamin D3",
+      "category": "Vitamin",
+      "aliases": [
+        "Cholecalciferol",
+        "Vitamin D"
+      ],
+      "description": "A fat-soluble vitamin involved in calcium absorption, bone health, and normal muscle and immune function.",
+      "benefits": [
+        "Supports calcium absorption and bone mineralization.",
+        "Prevents or treats vitamin D deficiency when used appropriately."
+      ],
+      "side_effects": [
+        "Excessive intake can cause high blood calcium, nausea, weakness, kidney problems, and abnormal heart rhythm."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Recommended dietary allowance (total intake from food and supplements)",
+          "amount": "600",
+          "unit": "IU/day",
+          "frequency": "Daily",
+          "timing": "With a meal containing fat may aid absorption",
+          "guidance_type": "RDA",
+          "population": "Adults 19-70 years",
+          "formula": null,
+          "caveat": "RDA is total intake from all sources, not an instruction that everyone needs a supplement."
+        },
+        {
+          "label": "Recommended dietary allowance (total intake)",
+          "amount": "800",
+          "unit": "IU/day",
+          "frequency": "Daily",
+          "timing": "With food",
+          "guidance_type": "RDA",
+          "population": "Adults over 70 years",
+          "formula": null,
+          "caveat": "RDA is total intake from all sources."
+        },
+        {
+          "label": "Adult tolerable upper intake level",
+          "amount": "4000",
+          "unit": "IU/day",
+          "frequency": "Do not routinely exceed without clinician supervision",
+          "timing": "N/A",
+          "guidance_type": "upper_limit",
+          "population": "Most adults",
+          "formula": null,
+          "caveat": "Upper limit is not a target dose. Clinicians may use different doses for diagnosed deficiency with monitoring."
+        }
+      ],
+      "personalization_factors": [
+        "Age affects the RDA.",
+        "Blood 25-hydroxyvitamin D level, sun exposure, diet, malabsorption, and some medical conditions may affect clinical decisions.",
+        "Height and sex are not standard standalone inputs for calculating a general dose."
+      ],
+      "contraindications_and_cautions": [
+        "People with hypercalcemia, certain kidney conditions, granulomatous diseases, or a history of kidney stones should seek clinician guidance.",
+        "Do not use high-dose regimens without lab monitoring and clinical advice."
+      ],
+      "interactions": [
+        "Can interact with thiazide diuretics and some other medicines; check with a pharmacist.",
+        "Orlistat and some seizure medicines can affect vitamin D status."
+      ],
+      "frequency_details": "If supplementation is appropriate, daily dosing is common; follow the product label or clinician plan.",
+      "evidence_level": "strong_for_bone_health_and_deficiency_prevention",
+      "evidence_note": "Established role in bone health; benefits of extra supplementation in vitamin-D-replete adults are not guaranteed.",
+      "source_ids": [
+        "vitamin_d"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "category": "Stimulant / sports nutrition",
+      "aliases": [
+        "Caffeine anhydrous"
+      ],
+      "description": "A stimulant found in coffee, tea, energy drinks, and some supplements. It can increase alertness and improve some exercise-performance outcomes.",
+      "benefits": [
+        "Can temporarily improve alertness and reduce perceived fatigue.",
+        "Can improve endurance and some high-intensity exercise outcomes in some people."
+      ],
+      "side_effects": [
+        "Sleep disruption, anxiety, jitteriness, headache, reflux, and increased heart rate or blood pressure in sensitive people.",
+        "Withdrawal can cause headache and fatigue after regular use."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Commonly studied exercise-performance range",
+          "amount": "3-6 × body_weight_kg",
+          "unit": "mg per dose",
+          "frequency": "Occasionally before exercise",
+          "timing": "Often 30-60 minutes before exercise",
+          "guidance_type": "performance_range",
+          "population": "Generally healthy adults",
+          "formula": "performance_dose_mg = 3_to_6 * body_weight_kg",
+          "caveat": "This is a research range, not a default recommendation. Lower doses may work; sensitivity and sleep impact matter."
+        },
+        {
+          "label": "FDA reference amount not generally associated with dangerous effects for most healthy adults",
+          "amount": "400",
+          "unit": "mg total per day",
+          "frequency": "Total from all sources",
+          "timing": "Avoid near bedtime",
+          "guidance_type": "general_safety_reference",
+          "population": "Most healthy adults",
+          "formula": null,
+          "caveat": "Not a target or guarantee of safety. Pregnancy, medications, conditions, and individual sensitivity change the risk."
+        }
+      ],
+      "personalization_factors": [
+        "Body weight is used in some performance protocols.",
+        "Caffeine sensitivity, habitual intake, anxiety, sleep schedule, pregnancy, blood pressure, and medications are important."
+      ],
+      "contraindications_and_cautions": [
+        "Avoid or seek medical advice with arrhythmias, uncontrolled hypertension, panic symptoms, pregnancy, or stimulant-sensitive conditions.",
+        "Count caffeine from coffee, tea, energy drinks, pre-workout, chocolate, and medications."
+      ],
+      "interactions": [
+        "May interact with stimulant medications and some medicines that slow caffeine metabolism."
+      ],
+      "frequency_details": "Optional and situational; daily use is not necessary. Avoid late-day use if it affects sleep.",
+      "evidence_level": "strong_for_alertness_and_some_exercise_performance",
+      "evidence_note": "Effects vary by dose, activity, tolerance, and individual response.",
+      "source_ids": [
+        "caffeine",
+        "exercise_ods"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "psyllium-husk",
+      "name": "Psyllium Husk",
+      "category": "Fiber",
+      "aliases": [
+        "Psyllium",
+        "Soluble fiber"
+      ],
+      "description": "A soluble, gel-forming fiber used to support bowel regularity and sometimes help lower LDL cholesterol.",
+      "benefits": [
+        "Can relieve constipation and improve stool regularity.",
+        "Can modestly lower LDL cholesterol as part of an appropriate diet."
+      ],
+      "side_effects": [
+        "Gas, bloating, abdominal discomfort.",
+        "Rare allergic reactions; choking or blockage risk if taken without enough liquid."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Use product-specific serving instructions",
+          "amount": null,
+          "unit": "g per serving",
+          "frequency": "Product-dependent; some preparations are used 1-3 times daily",
+          "timing": "Mix immediately with at least 8 oz (240 mL) liquid and drink promptly",
+          "guidance_type": "label_directed",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Serving sizes differ by formulation and product. Follow the package or clinician instructions; do not treat this as a universal dose."
+        }
+      ],
+      "personalization_factors": [
+        "Current dietary fiber intake and gastrointestinal tolerance.",
+        "Fluid intake, swallowing ability, bowel conditions, and medication schedule."
+      ],
+      "contraindications_and_cautions": [
+        "Do not use if difficulty swallowing or suspected intestinal blockage unless directed by a clinician.",
+        "Take with at least 8 oz (240 mL) liquid per dose.",
+        "Seek advice for rectal bleeding, persistent bowel changes, or severe abdominal pain."
+      ],
+      "interactions": [
+        "Can delay or reduce absorption of some oral medicines; ask a pharmacist how far apart to take it."
+      ],
+      "frequency_details": "Product directions vary; MedlinePlus describes one to three times daily for some formulations. Do not exceed label directions.",
+      "evidence_level": "strong_for_constipation_relief",
+      "evidence_note": "Psyllium is an established bulk-forming fiber; exact dose depends on product and indication.",
+      "source_ids": [
+        "psyllium"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "omega-3-fish-oil",
+      "name": "Omega-3 Fish Oil",
+      "category": "Fatty acid",
+      "aliases": [
+        "Fish oil",
+        "EPA",
+        "DHA",
+        "Omega-3"
+      ],
+      "description": "A source of the long-chain omega-3 fatty acids EPA and DHA. Product labels may list total fish oil separately from EPA and DHA content.",
+      "benefits": [
+        "EPA and DHA are components of cell membranes and support normal physiological functions.",
+        "Prescription omega-3 products at therapeutic doses can lower high triglycerides; this is different from routine over-the-counter supplementation."
+      ],
+      "side_effects": [
+        "Fishy aftertaste, reflux, nausea, or diarrhea.",
+        "High-dose use has been associated with increased atrial fibrillation risk in some cardiovascular-risk populations."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universal supplemental dose for all healthy adults",
+          "amount": null,
+          "unit": "mg EPA + DHA",
+          "frequency": "If used, follow product label or clinician advice",
+          "timing": "With food may reduce reflux",
+          "guidance_type": "no_universal_dose",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Do not infer EPA+DHA from total fish-oil milligrams. For high triglycerides, prescription products and clinician monitoring are used."
+        }
+      ],
+      "personalization_factors": [
+        "Amount of fatty fish in the diet.",
+        "Reason for use, triglyceride levels, cardiovascular history, and medication use."
+      ],
+      "contraindications_and_cautions": [
+        "Discuss high-dose use with a clinician, especially with atrial fibrillation history or planned surgery.",
+        "People with fish or shellfish allergy should check product source and seek advice."
+      ],
+      "interactions": [
+        "May affect bleeding risk with anticoagulant or antiplatelet medicines; ask a clinician or pharmacist."
+      ],
+      "frequency_details": "Products are commonly taken with meals; frequency and amount depend on the product and reason for use.",
+      "evidence_level": "established_for_triglyceride_lowering_at_prescription_doses_other_benefits_variable",
+      "evidence_note": "Evidence depends on outcome and dose; avoid broad claims that ordinary fish-oil supplements prevent heart disease.",
+      "source_ids": [
+        "omega3"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "melatonin",
+      "name": "Melatonin",
+      "category": "Sleep / hormone",
+      "aliases": [
+        "Sleep hormone",
+        "Melatonin supplement"
+      ],
+      "description": "A hormone involved in circadian timing. Supplemental melatonin may help with certain circadian-rhythm problems and some sleep-onset issues; it is not a general cure for insomnia.",
+      "benefits": [
+        "May help with jet lag and some circadian-rhythm sleep problems.",
+        "May modestly reduce the time it takes some people to fall asleep; evidence for chronic insomnia is limited."
+      ],
+      "side_effects": [
+        "Daytime sleepiness, headache, dizziness, and nausea.",
+        "Long-term safety is not well established; supplement label accuracy can vary."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universally established adult dose for all sleep concerns",
+          "amount": null,
+          "unit": "mg",
+          "frequency": "Use only when appropriate and follow clinician or product guidance",
+          "timing": "Timing depends on the sleep/circadian issue; often taken before intended sleep",
+          "guidance_type": "no_universal_dose",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "NCCIH notes uncertainty about long-term safety and product quality. Avoid presenting a single dose as universally recommended."
+        }
+      ],
+      "personalization_factors": [
+        "Reason for use (jet lag, shift work, delayed sleep timing, or insomnia).",
+        "Age, pregnancy/breastfeeding, seizure history, blood-thinner use, and other medicines."
+      ],
+      "contraindications_and_cautions": [
+        "Consult a clinician during pregnancy or breastfeeding, with epilepsy, or when taking blood thinners.",
+        "May cause next-day drowsiness; do not drive if impaired.",
+        "Chronic insomnia warrants evaluation and evidence-based care such as CBT-I."
+      ],
+      "interactions": [
+        "Potential interactions with anticoagulants, seizure medicines, sedatives, and other medicines; check with a clinician or pharmacist."
+      ],
+      "frequency_details": "Usually considered short-term or for a specific circadian timing issue rather than an automatic nightly lifelong supplement.",
+      "evidence_level": "limited_to_moderate_for_selected_sleep_and_circadian_conditions",
+      "evidence_note": "Short-term use appears relatively safe for many adults, but long-term safety is unclear and evidence for chronic insomnia is limited.",
+      "source_ids": [
+        "melatonin",
+        "sleep"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnesium",
+      "category": "Mineral",
+      "aliases": [
+        "Magnesium glycinate",
+        "Magnesium citrate",
+        "Magnesium oxide"
+      ],
+      "description": "An essential mineral involved in muscle and nerve function, energy production, and bone health. Different supplemental forms vary in absorption and gastrointestinal effects.",
+      "benefits": [
+        "Correcting inadequate intake supports normal muscle, nerve, and bone function.",
+        "Some forms are used as laxatives; evidence for sleep benefits in otherwise healthy adults is limited."
+      ],
+      "side_effects": [
+        "Diarrhea, nausea, and abdominal cramping, especially with some forms or higher doses.",
+        "Very high intake can cause low blood pressure, breathing difficulty, irregular heartbeat, and other toxicity, particularly with kidney impairment."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA (total intake from food and supplements)",
+          "amount": "310-420",
+          "unit": "mg/day elemental magnesium",
+          "frequency": "Daily from all sources",
+          "timing": "Food sources are preferred; supplement with meals if tolerated",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA varies by age and sex; this is not a supplement dose."
+        },
+        {
+          "label": "Adult upper limit for magnesium from supplements and medications only",
+          "amount": "350",
+          "unit": "mg/day elemental magnesium",
+          "frequency": "Do not routinely exceed unless clinician-directed",
+          "timing": "N/A",
+          "guidance_type": "upper_limit",
+          "population": "Adults",
+          "formula": null,
+          "caveat": "This UL does not include magnesium naturally present in food. It is not a target."
+        }
+      ],
+      "personalization_factors": [
+        "Age and sex affect the RDA.",
+        "Kidney function, dietary intake, medication use, and the specific magnesium salt matter.",
+        "Do not assume magnesium glycinate has a proven sleep advantage."
+      ],
+      "contraindications_and_cautions": [
+        "Kidney impairment increases risk of magnesium accumulation.",
+        "High supplemental doses can cause diarrhea and other adverse effects."
+      ],
+      "interactions": [
+        "Can reduce absorption of some antibiotics and bisphosphonates; spacing is often needed. Check with a pharmacist.",
+        "Diuretics and proton pump inhibitors can affect magnesium status."
+      ],
+      "frequency_details": "If needed, often divided or taken daily according to the product and clinician guidance.",
+      "evidence_level": "strong_for_correcting_deficiency_and_normal_function_sleep_claims_limited",
+      "evidence_note": "Magnesium is essential, but supplementation does not reliably improve sleep in everyone.",
+      "source_ids": [
+        "magnesium"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "l-theanine",
+      "name": "L-Theanine",
+      "category": "Amino acid derivative",
+      "aliases": [
+        "Theanine"
+      ],
+      "description": "An amino acid found naturally in tea and sold as a standalone supplement, often marketed for relaxation or sleep.",
+      "benefits": [
+        "Small studies suggest possible effects on subjective stress or relaxation.",
+        "Evidence for improving sleep is preliminary and not sufficient to establish a standard treatment."
+      ],
+      "side_effects": [
+        "Safety data are limited; possible headache, dizziness, or gastrointestinal symptoms have been reported in small studies."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No established evidence-based universal dose",
+          "amount": null,
+          "unit": "mg",
+          "frequency": "No standardized frequency",
+          "timing": "No standardized timing",
+          "guidance_type": "insufficient_dose_evidence",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Do not turn common commercial doses into a clinical recommendation; evidence and product quality vary."
+        }
+      ],
+      "personalization_factors": [
+        "Caffeine co-use, blood pressure, sedative use, pregnancy, and individual response."
+      ],
+      "contraindications_and_cautions": [
+        "Pregnancy and breastfeeding safety is not established.",
+        "Seek advice if taking blood-pressure medicines or sedatives."
+      ],
+      "interactions": [
+        "Potential additive effects with blood-pressure-lowering or sedating medicines; evidence is limited."
+      ],
+      "frequency_details": "No standardized frequency has been established.",
+      "evidence_level": "limited",
+      "evidence_note": "Promising but preliminary; not an established treatment for insomnia or anxiety.",
+      "source_ids": [
+        "l_theanine",
+        "sleep"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "ashwagandha",
+      "name": "Ashwagandha",
+      "category": "Herbal supplement",
+      "aliases": [
+        "Withania somnifera",
+        "Indian ginseng"
+      ],
+      "description": "An herbal product made from different parts and extracts of Withania somnifera. Preparations vary substantially, so study results may not apply to every product.",
+      "benefits": [
+        "Some specific preparations may modestly help with stress or insomnia over the short term.",
+        "Evidence for anxiety, athletic performance, and other claimed benefits is unclear or insufficient."
+      ],
+      "side_effects": [
+        "Drowsiness, stomach upset, diarrhea, and vomiting.",
+        "Rare cases of liver injury have been reported."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universal standardized dose across extracts",
+          "amount": null,
+          "unit": "mg of extract",
+          "frequency": "Do not infer a dose across brands or preparations",
+          "timing": "Follow clinician guidance and product-specific evidence",
+          "guidance_type": "no_universal_dose",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Clinical studies use different root/leaf extracts and concentrations; milligrams are not interchangeable."
+        }
+      ],
+      "personalization_factors": [
+        "Exact extract, plant part, concentration, duration, pregnancy status, thyroid and autoimmune conditions, and medications."
+      ],
+      "contraindications_and_cautions": [
+        "Avoid during pregnancy; breastfeeding safety is uncertain.",
+        "Avoid or seek medical advice with thyroid or autoimmune disorders, liver disease, or before surgery.",
+        "Long-term safety beyond roughly three months is not established."
+      ],
+      "interactions": [
+        "May interact with thyroid hormone, immunosuppressants, sedatives, anticonvulsants, blood pressure and diabetes medicines."
+      ],
+      "frequency_details": "Studies often evaluate short-term use over weeks; no universally accepted schedule exists.",
+      "evidence_level": "limited_to_moderate_for_some_specific_stress_and_insomnia_preparations",
+      "evidence_note": "NCCIH emphasizes small studies, varied preparations, and limited long-term safety data.",
+      "source_ids": [
+        "ashwagandha"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "category": "Mineral",
+      "aliases": [
+        "Zinc gluconate",
+        "Zinc citrate",
+        "Zinc picolinate"
+      ],
+      "description": "An essential mineral involved in immune function, wound healing, DNA synthesis, and normal growth and development.",
+      "benefits": [
+        "Correcting zinc deficiency supports normal immune function and wound healing.",
+        "Zinc lozenges may modestly shorten common-cold duration in some studies when used early, but evidence varies by formulation."
+      ],
+      "side_effects": [
+        "Nausea, vomiting, stomach upset, and metallic taste.",
+        "Long-term high intake can cause copper deficiency and neurologic problems."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA (total intake)",
+          "amount": "8-11",
+          "unit": "mg/day elemental zinc",
+          "frequency": "Daily from food and supplements",
+          "timing": "With food if it causes nausea",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA varies by age and sex; this is total intake, not a routine supplement recommendation."
+        },
+        {
+          "label": "Adult upper limit (total intake)",
+          "amount": "40",
+          "unit": "mg/day elemental zinc",
+          "frequency": "Do not routinely exceed",
+          "timing": "N/A",
+          "guidance_type": "upper_limit",
+          "population": "Adults",
+          "formula": null,
+          "caveat": "Upper limit includes food and supplements; higher doses should be medically supervised."
+        }
+      ],
+      "personalization_factors": [
+        "Age, sex, pregnancy/lactation, dietary pattern, malabsorption, and diagnosed deficiency."
+      ],
+      "contraindications_and_cautions": [
+        "Avoid chronic high-dose supplementation unless prescribed; excess zinc can induce copper deficiency."
+      ],
+      "interactions": [
+        "Can interfere with absorption of quinolone and tetracycline antibiotics and penicillamine; separate doses as directed by a pharmacist."
+      ],
+      "frequency_details": "Supplement only to address inadequate intake or a clinician-identified need; product labels vary.",
+      "evidence_level": "strong_for_preventing_or_correcting_deficiency",
+      "evidence_note": "Routine high-dose zinc is not recommended for general immune enhancement.",
+      "source_ids": [
+        "zinc"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "vitamin-b12",
+      "name": "Vitamin B12",
+      "category": "Vitamin",
+      "aliases": [
+        "Cobalamin",
+        "Methylcobalamin",
+        "Cyanocobalamin"
+      ],
+      "description": "A water-soluble vitamin needed for red blood cell formation, DNA synthesis, and normal nervous-system function.",
+      "benefits": [
+        "Prevents or treats B12 deficiency and its related anemia or neurologic complications.",
+        "Particularly relevant for people eating vegan diets and some people with absorption problems."
+      ],
+      "side_effects": [
+        "Generally well tolerated; adverse effects are uncommon at usual supplemental amounts."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA",
+          "amount": "2.4",
+          "unit": "mcg/day",
+          "frequency": "Daily total intake",
+          "timing": "Any time",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA is total intake and is not necessarily the dose used to treat deficiency."
+        },
+        {
+          "label": "Deficiency treatment",
+          "amount": null,
+          "unit": "mcg or mg per clinician protocol",
+          "frequency": "Clinician-directed",
+          "timing": "Depends on cause and formulation",
+          "guidance_type": "clinical_treatment",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Treatment dosing can be much higher and depends on cause, absorption, symptoms, and lab results."
+        }
+      ],
+      "personalization_factors": [
+        "Vegan/vegetarian dietary pattern, age, gastrointestinal absorption, pernicious anemia, and medicines such as metformin or acid suppressants."
+      ],
+      "contraindications_and_cautions": [
+        "Neurologic symptoms or suspected deficiency need medical evaluation; do not rely on self-treatment alone."
+      ],
+      "interactions": [
+        "Metformin and acid-suppressing medicines can reduce B12 absorption or status over time."
+      ],
+      "frequency_details": "Daily oral intake is typical for routine supplementation; deficiency treatment schedules vary.",
+      "evidence_level": "strong_for_preventing_and_treating_deficiency",
+      "evidence_note": "B12 supplementation does not reliably increase energy in people who already have adequate B12 status.",
+      "source_ids": [
+        "b12"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "category": "Mineral",
+      "aliases": [
+        "Ferrous sulfate",
+        "Ferrous fumarate",
+        "Ferrous gluconate"
+      ],
+      "description": "An essential mineral used to make hemoglobin and support oxygen transport. Supplemental iron is mainly useful when intake is inadequate or deficiency is diagnosed.",
+      "benefits": [
+        "Prevents or treats iron-deficiency anemia when appropriately prescribed.",
+        "Supports normal oxygen transport and energy metabolism."
+      ],
+      "side_effects": [
+        "Constipation, nausea, abdominal pain, and dark stools.",
+        "Overdose can be dangerous or fatal, especially for children."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA (total intake)",
+          "amount": "8-18",
+          "unit": "mg/day elemental iron",
+          "frequency": "Daily total intake",
+          "timing": "Absorption may improve away from calcium and some foods, but tolerability matters",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA varies substantially by age, sex, and pregnancy status. This is total intake, not a routine supplement dose."
+        },
+        {
+          "label": "Supplemental treatment for deficiency",
+          "amount": null,
+          "unit": "mg elemental iron",
+          "frequency": "Only under clinician guidance",
+          "timing": "Schedule depends on labs, cause, and tolerance",
+          "guidance_type": "clinical_treatment",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Do not self-prescribe treatment doses; diagnosis and follow-up labs are important."
+        }
+      ],
+      "personalization_factors": [
+        "Age, sex, menstruation, pregnancy, dietary pattern, blood loss, ferritin/hemoglobin, and absorption conditions."
+      ],
+      "contraindications_and_cautions": [
+        "Do not take iron routinely without a known need; excess iron can cause organ damage.",
+        "Keep all iron products locked away from children."
+      ],
+      "interactions": [
+        "Can reduce absorption of levothyroxine, levodopa, and some antibiotics; separate as directed.",
+        "Calcium can reduce iron absorption when taken together."
+      ],
+      "frequency_details": "Only supplement when indicated; clinician-directed schedules vary and may use alternate-day dosing.",
+      "evidence_level": "strong_for_correcting_iron_deficiency",
+      "evidence_note": "Iron is not a general energy booster in people with adequate iron stores.",
+      "source_ids": [
+        "iron"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "multivitamin-mineral",
+      "name": "Multivitamin / Mineral",
+      "category": "Combination vitamin and mineral",
+      "aliases": [
+        "Multivitamin",
+        "MVM",
+        "Multivitamin supplement"
+      ],
+      "description": "A product containing varying combinations and amounts of vitamins and minerals. There is no single standard formula.",
+      "benefits": [
+        "Can help fill selected nutrient gaps when dietary intake is inadequate.",
+        "May be useful in specific life stages or dietary situations when chosen appropriately."
+      ],
+      "side_effects": [
+        "Nausea or constipation; excessive intake of certain nutrients can be harmful.",
+        "Combining multiple products can unintentionally exceed upper limits."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Use the product label; no universal multivitamin formula or dose",
+          "amount": null,
+          "unit": "servings per label",
+          "frequency": "Usually once daily for many products",
+          "timing": "With food if needed for tolerance",
+          "guidance_type": "label_directed",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Compare each ingredient amount against age- and life-stage-specific RDAs and upper limits. Avoid megadose products."
+        }
+      ],
+      "personalization_factors": [
+        "Age, sex, pregnancy status, dietary pattern, medical conditions, and other supplements already used."
+      ],
+      "contraindications_and_cautions": [
+        "Avoid stacking multiple multivitamins or high-dose single nutrients without checking totals.",
+        "People taking warfarin should keep vitamin K intake consistent and consult their clinician."
+      ],
+      "interactions": [
+        "Vitamin K can interact with warfarin; minerals can affect absorption of thyroid medication and some antibiotics."
+      ],
+      "frequency_details": "Follow the exact product label; formulations differ.",
+      "evidence_level": "useful_for_selected_nutrient_gaps_general_disease_prevention_benefit_uncertain",
+      "evidence_note": "Evidence does not support assuming multivitamins prevent chronic disease in all healthy adults.",
+      "source_ids": [
+        "multi",
+        "ods_directory"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "beta-alanine",
+      "name": "Beta-Alanine",
+      "category": "Sports nutrition",
+      "aliases": [
+        "β-alanine"
+      ],
+      "description": "An amino acid that increases muscle carnosine over time, helping buffer acidity during some high-intensity efforts.",
+      "benefits": [
+        "May improve performance in repeated or sustained high-intensity exercise, especially efforts lasting roughly 1-4 minutes.",
+        "Does not act like an immediate pre-workout stimulant; benefits require consistent use over weeks."
+      ],
+      "side_effects": [
+        "Paresthesia (temporary tingling or prickling), especially with larger single doses."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Common research protocol",
+          "amount": "4-6",
+          "unit": "g/day",
+          "frequency": "Daily for at least 2-4 weeks in studied protocols",
+          "timing": "Split into smaller doses to reduce tingling",
+          "guidance_type": "sports_protocol",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Not necessary for all sports; benefit is task-specific. Individual protocols vary."
+        }
+      ],
+      "personalization_factors": [
+        "Sport/event demands, training goals, and tolerance of tingling."
+      ],
+      "contraindications_and_cautions": [
+        "Long-term safety data are less extensive than for creatine; use reputable products and avoid exceeding studied protocols."
+      ],
+      "interactions": [
+        "No major established interactions, but review multi-ingredient pre-workout products to avoid duplicated ingredients."
+      ],
+      "frequency_details": "Daily loading of muscle carnosine is the mechanism; taking it only immediately before exercise is not the studied approach.",
+      "evidence_level": "moderate_to_strong_for_selected_high_intensity_efforts",
+      "evidence_note": "Benefits are specific to certain high-intensity exercise durations and do not consistently improve all exercise types.",
+      "source_ids": [
+        "beta_alanine",
+        "exercise_ods"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "collagen-peptides",
+      "name": "Collagen Peptides",
+      "category": "Protein / connective tissue",
+      "aliases": [
+        "Hydrolyzed collagen",
+        "Collagen hydrolysate"
+      ],
+      "description": "Hydrolyzed collagen proteins marketed for skin, joints, tendons, and connective tissue. Collagen is not a complete protein and is low in some essential amino acids.",
+      "benefits": [
+        "Some trials suggest modest improvements in skin hydration or elasticity, but results vary.",
+        "Some studies suggest possible joint discomfort or connective-tissue benefits; evidence is still developing."
+      ],
+      "side_effects": [
+        "Possible bloating, unpleasant taste, or gastrointestinal discomfort.",
+        "Allergy risk depends on source (bovine, marine, porcine, or other)."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universally established dose for all claimed outcomes",
+          "amount": null,
+          "unit": "g/day",
+          "frequency": "Product- and study-specific",
+          "timing": "Follow product label; research protocols vary",
+          "guidance_type": "no_universal_dose",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "Published studies use different doses and outcomes; avoid presenting a single amount as proven for skin, joints, and tendons alike."
+        }
+      ],
+      "personalization_factors": [
+        "Intended outcome, source allergy, dietary preferences, and overall protein intake."
+      ],
+      "contraindications_and_cautions": [
+        "Check source and allergen labeling, especially for marine collagen.",
+        "Do not use collagen as the only protein source for muscle-building protein needs."
+      ],
+      "interactions": [
+        "No major established interactions; check multi-ingredient products."
+      ],
+      "frequency_details": "Study schedules vary; no universally accepted daily frequency is established.",
+      "evidence_level": "limited_to_moderate_and_outcome_dependent",
+      "evidence_note": "Evidence is promising for selected outcomes but heterogeneous; claims should be presented cautiously.",
+      "source_ids": [
+        "collagen",
+        "protein"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "probiotic",
+      "name": "Probiotics",
+      "category": "Microbiome",
+      "aliases": [
+        "Probiotic supplement",
+        "Lactobacillus",
+        "Bifidobacterium"
+      ],
+      "description": "Live microorganisms that may provide health benefits in specific strains and clinical situations. Effects are strain- and condition-specific; there is no universal probiotic effect.",
+      "benefits": [
+        "Certain strains may help with selected gastrointestinal conditions or antibiotic-associated diarrhea.",
+        "Benefits cannot be generalized across all products or strains."
+      ],
+      "side_effects": [
+        "Gas and bloating are common mild effects.",
+        "Rare serious infections can occur in severely ill or immunocompromised people."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universal dose; strain and indication determine regimen",
+          "amount": null,
+          "unit": "CFU and strain-specific formulation",
+          "frequency": "Follow product or clinician guidance",
+          "timing": "Product-dependent",
+          "guidance_type": "strain_specific",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "CFU count alone does not establish effectiveness. Record genus, species, strain identifier, and viable count through expiry when available."
+        }
+      ],
+      "personalization_factors": [
+        "Specific condition, exact strain, immune status, age, and recent antibiotic use."
+      ],
+      "contraindications_and_cautions": [
+        "People who are severely immunocompromised, critically ill, or have central venous catheters should seek clinician advice before use."
+      ],
+      "interactions": [
+        "No broad class-wide interactions; assess the specific product and clinical situation."
+      ],
+      "frequency_details": "Varies by strain and indication; follow evidence for the exact strain rather than generic daily claims.",
+      "evidence_level": "strain_and_condition_specific",
+      "evidence_note": "Evidence is mixed and cannot be generalized to all probiotics.",
+      "source_ids": [
+        "probiotics"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "electrolyte-mix",
+      "name": "Electrolyte Mix",
+      "category": "Hydration",
+      "aliases": [
+        "Electrolyte powder",
+        "Sports drink mix",
+        "Oral rehydration salts"
+      ],
+      "description": "A mixture commonly containing sodium and sometimes potassium, magnesium, carbohydrates, and other ingredients. Formulas vary widely.",
+      "benefits": [
+        "Can replace fluid and electrolytes during prolonged heavy sweating, heat exposure, or fluid losses.",
+        "Carbohydrate-containing sports drinks can provide fuel during prolonged exercise."
+      ],
+      "side_effects": [
+        "Excess sodium or potassium can be harmful in susceptible people.",
+        "Some products contain substantial added sugar or stimulants."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "No universal serving; use product-specific directions and match to fluid losses",
+          "amount": null,
+          "unit": "servings / volume",
+          "frequency": "Situational, not automatically needed every day",
+          "timing": "During or after prolonged sweating or fluid loss when appropriate",
+          "guidance_type": "situational_product",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "For routine short workouts, water and normal meals are often sufficient. Medical oral rehydration needs differ from sports products."
+        }
+      ],
+      "personalization_factors": [
+        "Exercise duration, heat, sweat rate, diet, kidney/heart conditions, and medications affecting sodium or potassium."
+      ],
+      "contraindications_and_cautions": [
+        "People with kidney disease, heart failure, hypertension, or fluid/electrolyte restrictions should seek clinician advice.",
+        "Do not use sports electrolyte products as a substitute for medical oral rehydration treatment when seriously ill."
+      ],
+      "interactions": [
+        "Potassium-containing products may interact with ACE inhibitors, ARBs, potassium-sparing diuretics, and kidney disease."
+      ],
+      "frequency_details": "Use based on activity, environment, and fluid losses; not a mandatory daily supplement.",
+      "evidence_level": "context_dependent",
+      "evidence_note": "Useful in selected hydration contexts; benefit depends on sweat and fluid losses and product composition.",
+      "source_ids": [
+        "electrolytes"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "vitamin-c",
+      "name": "Vitamin C",
+      "category": "Vitamin",
+      "aliases": [
+        "Ascorbic acid"
+      ],
+      "description": "A water-soluble vitamin needed for collagen formation, antioxidant function, and normal immune function.",
+      "benefits": [
+        "Prevents vitamin C deficiency and supports collagen synthesis.",
+        "Supplementation may modestly shorten common-cold duration in some contexts, but does not reliably prevent colds in the general population."
+      ],
+      "side_effects": [
+        "High doses can cause diarrhea, nausea, and abdominal cramps.",
+        "High intake may increase kidney-stone risk in susceptible people."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA",
+          "amount": "75-90",
+          "unit": "mg/day",
+          "frequency": "Daily total intake",
+          "timing": "Any time",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA varies by age and sex; smokers need additional intake. This is total intake, not a supplement requirement."
+        },
+        {
+          "label": "Adult upper limit",
+          "amount": "2000",
+          "unit": "mg/day",
+          "frequency": "Do not routinely exceed",
+          "timing": "N/A",
+          "guidance_type": "upper_limit",
+          "population": "Adults",
+          "formula": null,
+          "caveat": "Upper limit is not a target dose."
+        }
+      ],
+      "personalization_factors": [
+        "Age, sex, smoking status, dietary intake, and conditions affecting absorption."
+      ],
+      "contraindications_and_cautions": [
+        "People with kidney disease, history of oxalate kidney stones, or iron-overload disorders should seek advice before high-dose use."
+      ],
+      "interactions": [
+        "High-dose vitamin C can affect some lab tests and may interact with certain cancer treatments; discuss with clinicians."
+      ],
+      "frequency_details": "Daily intake is usually obtained through food; supplements are optional when intake is inadequate.",
+      "evidence_level": "strong_for_deficiency_prevention_other_claims_variable",
+      "evidence_note": "High-dose vitamin C is not a proven general immune booster.",
+      "source_ids": [
+        "vitamin_c"
+      ],
+      "last_reviewed": "2026-12-02"
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium",
+      "category": "Mineral",
+      "aliases": [
+        "Calcium carbonate",
+        "Calcium citrate"
+      ],
+      "description": "An essential mineral needed for bones and teeth, muscle contraction, nerve signaling, and other functions.",
+      "benefits": [
+        "Supports bone mineralization and normal muscle and nerve function.",
+        "Supplementation can help fill a dietary gap when food intake is insufficient."
+      ],
+      "side_effects": [
+        "Constipation, bloating, and gas, especially with calcium carbonate.",
+        "Excess supplemental calcium may increase kidney-stone risk in some people."
+      ],
+      "dosage_guidance": [
+        {
+          "label": "Adult RDA (total intake)",
+          "amount": "1000-1200",
+          "unit": "mg/day elemental calcium",
+          "frequency": "Daily total from food and supplements",
+          "timing": "Calcium carbonate with food; calcium citrate can be taken with or without food",
+          "guidance_type": "RDA",
+          "population": "Generally healthy adults",
+          "formula": null,
+          "caveat": "RDA varies by age and sex. Supplement only the gap between food intake and target."
+        },
+        {
+          "label": "Adult upper limit",
+          "amount": "2000-2500",
+          "unit": "mg/day total calcium",
+          "frequency": "Do not routinely exceed",
+          "timing": "N/A",
+          "guidance_type": "upper_limit",
+          "population": "Adults; age-dependent",
+          "formula": null,
+          "caveat": "Upper limit varies with age; it is not a target dose."
+        }
+      ],
+      "personalization_factors": [
+        "Age, sex, dietary calcium intake, bone health, pregnancy/lactation, and vitamin D status."
+      ],
+      "contraindications_and_cautions": [
+        "People with kidney stones, hypercalcemia, or kidney disease should seek advice before supplementation."
+      ],
+      "interactions": [
+        "Can reduce absorption of levothyroxine, iron, and some antibiotics; separate according to pharmacist instructions."
+      ],
+      "frequency_details": "If supplementing more than about 500 mg elemental calcium daily, divided doses may improve absorption; prioritize dietary sources.",
+      "evidence_level": "strong_for_bone_health_and_correcting_inadequate_intake",
+      "evidence_note": "Total intake matters; more calcium is not automatically better.",
+      "source_ids": [
+        "calcium"
+      ],
+      "last_reviewed": "2026-12-02"
+    }
+  ]
+}
