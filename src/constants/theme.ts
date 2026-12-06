@@ -24,6 +24,12 @@ export const Colors = {
   },
 } as const;
 
+/** NutriQ brand colors (from the Figma prototype). */
+export const Brand = {
+  primary: '#2F5D4E',
+  accent: '#F3EBD6',
+} as const;
+
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
