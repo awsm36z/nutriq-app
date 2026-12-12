@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BottomTabInset, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, Spacing, WebTopBarInset } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type ScreenProps = {
@@ -21,7 +21,7 @@ export function Screen({ children, footer }: ScreenProps) {
   const bottomSpace = BottomTabInset + Spacing.three;
 
   return (
-    <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top }]}>
+    <View style={[styles.screen, { backgroundColor: theme.background, paddingTop: insets.top + WebTopBarInset }]}>
       <ScrollView
         contentContainerStyle={[styles.content, !footer && { paddingBottom: bottomSpace }]}
         keyboardShouldPersistTaps="handled"
@@ -40,12 +40,18 @@ export function Screen({ children, footer }: ScreenProps) {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: {
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
     paddingBottom: Spacing.four,
     gap: Spacing.four,
   },
   footer: {
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
     borderTopWidth: StyleSheet.hairlineWidth,
