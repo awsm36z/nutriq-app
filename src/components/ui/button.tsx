@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { Brand, Radius, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
 
 type ButtonProps = {
   label: string;
@@ -13,7 +12,6 @@ type ButtonProps = {
 
 /** Full-width button, e.g. "Add to routine" (primary) or "Maybe later" (text). */
 export function Button({ label, onPress, variant = 'primary', disabled = false }: ButtonProps) {
-  const theme = useTheme();
   const isPrimary = variant === 'primary';
 
   return (
@@ -28,7 +26,7 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}>
-      <Text style={[styles.label, { color: isPrimary ? Brand.onPrimary : theme.text }]}>{label}</Text>
+      <Text style={[styles.label, { color: isPrimary ? Brand.onPrimary : Brand.primary }]}>{label}</Text>
     </Pressable>
   );
 }

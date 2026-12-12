@@ -9,13 +9,14 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-    surface: '#FFFFFF',
-    border: '#E3E6E1',
+    // NutriQ palette from the Figma (matches the Today and Insights screens).
+    text: '#212923',
+    background: '#F8F7F2',
+    backgroundElement: '#E7EDDF',
+    backgroundSelected: '#DCE5D2',
+    textSecondary: '#758075',
+    surface: '#FFFDF8',
+    border: '#E8E4DB',
   },
   dark: {
     text: '#ffffff',
@@ -39,6 +40,9 @@ export const Brand = {
   /** Icon color on top of `accent`. */
   onAccent: '#7A5C2E',
 } as const;
+
+/** Space the floating web tab bar takes at the top of the page (native tab bar is at the bottom). */
+export const WebTopBarInset = Platform.OS === 'web' ? 72 : 0;
 
 /** Corner radius sizes, shared by cards, buttons and chips. */
 export const Radius = {

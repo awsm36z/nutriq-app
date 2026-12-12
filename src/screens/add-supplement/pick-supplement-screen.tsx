@@ -38,6 +38,8 @@ export default function PickSupplementScreen() {
     [query, filter]
   );
 
+  const close = () => (router.canGoBack() ? router.back() : router.navigate('/'));
+
   const openSchedule = (id: string) => router.push({ pathname: '/add/[id]', params: { id } });
 
   // TODO(SCRUM-14, next sprint): open the Scan Barcode screen.
@@ -45,7 +47,7 @@ export default function PickSupplementScreen() {
 
   return (
     <Screen footer={<Button label="Scan the bottle instead" onPress={scanBottle} />}>
-      <IconButton icon={X} onPress={() => router.navigate('/')} accessibilityLabel="Close" />
+      <IconButton icon={X} onPress={close} accessibilityLabel="Close" />
       <ScreenTitle title="Add a supplement" />
 
       <SearchBar value={query} onChangeText={setQuery} placeholder="Search name or brand" />

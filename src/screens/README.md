@@ -2,6 +2,8 @@
 
 The UI for each screen lives here. Files in `src/app/` are routes only: Expo Router
 turns every file there into a URL, so each route is a one-line re-export of a screen.
+Tab screens live in `src/app/(tabs)/` (the folder name in parentheses doesn't appear in the URL);
+the Add supplement flow in `src/app/add/` opens on top of the tabs.
 
 | Route         | Screen                                          | Owner   |
 | ------------- | ----------------------------------------------- | ------- |
