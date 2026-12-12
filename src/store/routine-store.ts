@@ -5,21 +5,22 @@ import type { RoutineItem } from '@/types/supplement';
 
 type RoutineState = {
   items: RoutineItem[];
+  takenByDate: Record<string, string[]>;
+
   addItem: (item: Omit<RoutineItem, 'id'>) => void;
   removeItem: (id: string) => void;
+
   updateItem: (
     id: string,
     updates: Partial<Omit<RoutineItem, 'id'>>
   ) => void;
+
+  toggleTaken: (date: string, id: string) => void;
 };
 
-/**
- * The user's supplement routine, shared across screens.
- * Add supplement writes to it; the Today screen reads from it.
- * In-memory for the prototype (resets when the app restarts).
- */
 export const useRoutineStore = create<RoutineState>((set) => ({
   items: [],
+  takenByDate: {},
 
   addItem: (item) =>
     set((state) => ({
@@ -42,4 +43,19 @@ export const useRoutineStore = create<RoutineState>((set) => ({
           : item
       ),
     })),
+
+  toggleTaken: (date, id) =>
+    set((state) => {
+      const current = state.takenByDate[date] ?? [];
+
+      return {
+        takenByDate: {
+          ...state.takenByDate,
+          [date]: current.includes(id)
+            ? current.filter((item) => item !== id)
+            : [...current, id],
+        },
+      };
+    }),
 }));
+
