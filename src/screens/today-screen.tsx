@@ -100,9 +100,8 @@ export default function TodayScreen() {
   const [selectedDate, setSelectedDate] = useState(today);
 
   // Store completion records separately for each date
-  const [takenByDate, setTakenByDate] = useState<
-    Record<string, string[]>
-  >({});
+const takenByDate = useRoutineStore(state => state.takenByDate);
+const toggleTaken = useRoutineStore(state => state.toggleTaken);
 
   const selectedKey = toISODate(selectedDate);
   const isToday = selectedKey === todayKey;
@@ -230,20 +229,11 @@ function showSupplementOptions(id: string, name: string) {
   );
 }
 
-  function toggleSupplement(id: string) {
-    if (isFuture) return;
+function toggleSupplement(id: string) {
+  if (isFuture) return;
 
-    setTakenByDate(previous => {
-      const current = previous[selectedKey] ?? [];
-
-      return {
-        ...previous,
-        [selectedKey]: current.includes(id)
-          ? current.filter(item => item !== id)
-          : [...current, id],
-      };
-    });
-  }
+  toggleTaken(selectedKey, id);
+}
 
   return (
     <SafeAreaView
