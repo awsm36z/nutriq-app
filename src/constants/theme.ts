@@ -14,6 +14,8 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    surface: '#FFFFFF',
+    border: '#E3E6E1',
   },
   dark: {
     text: '#ffffff',
@@ -21,7 +23,29 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    surface: '#17191B',
+    border: '#2E3135',
   },
+} as const;
+
+/** NutriQ brand colors (from the Figma prototype). */
+export const Brand = {
+  /** Main green: buttons, selected chips, active tab. */
+  primary: '#2F5D4E',
+  /** Text and icons placed on top of `primary`. */
+  onPrimary: '#FFFFFF',
+  /** Soft beige behind supplement icons. */
+  accent: '#F3EBD6',
+  /** Icon color on top of `accent`. */
+  onAccent: '#7A5C2E',
+} as const;
+
+/** Corner radius sizes, shared by cards, buttons and chips. */
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  pill: 999,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
